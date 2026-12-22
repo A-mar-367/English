@@ -1,0 +1,283 @@
+.bimp-root {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font: 15px/1.6 var(--font-sans);
+}
+
+.bimp-root :where(h2, h3, h4, p) { margin: 0; }
+.bimp-root h2 { font-size: 27px; line-height: 1.35; letter-spacing: -0.5px; }
+.bimp-root h3 { font-size: 18px; }
+.bimp-root h4 { font-size: 15.5px; }
+.bimp-root small, .bimp-dim { font-size: 13px; color: var(--ink-muted); }
+
+.bimp-root :where(button, input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+.bimp-root :where(button, input:not([type="checkbox"]), select, textarea) {
+  padding: 9px 12px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+
+.bimp-root :where(button, select, input[type="checkbox"]) { cursor: pointer; }
+.bimp-root button, .bimp-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bimp-flex > * { min-width: 0; }
+
+.bimp-root button {
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 42px;
+}
+.bimp-root button:disabled { opacity: 0.46; cursor: not-allowed; }
+.bimp-root button:enabled:hover {
+  border-color: var(--hairline-strong);
+  background: var(--sheet);
+  color: var(--blue);
+}
+
+.bimp-root .bimp-main {
+  background: var(--blue);
+  border-color: transparent;
+  box-shadow: 0 3px 7px #1d4ed821;
+  color: #ffffff;
+  padding-inline: 17px;
+}
+.bimp-root .bimp-main:enabled:hover { background: var(--blue-hover); color: #ffffff; }
+.bimp-root .bimp-soft { color: var(--blue); background: var(--blue-soft); border-color: transparent; }
+
+.bimp-root :is(.bimp-link, .bimp-tool, .bimp-tabs button) {
+  background: none;
+  border: 0;
+  min-height: 34px;
+  padding: 6px;
+  color: var(--ink-muted);
+}
+.bimp-root .bimp-link { color: var(--blue); }
+.bimp-root .bimp-tool { width: 34px; }
+.bimp-root .bimp-del { color: var(--red); }
+
+.bimp-ico {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.bimp-root input[type="checkbox"] {
+  accent-color: var(--blue);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+}
+
+.bimp-between { justify-content: space-between; }
+.bimp-full, .bimp-root select { width: 100%; }
+.bimp-gap { margin-top: 15px; }
+.bimp-title { margin-bottom: 18px; }
+.bimp-title p { margin-top: 4px; color: var(--ink-muted); font-size: 14px; }
+
+.bimp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.bimp-card {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 26px #213e7710;
+  min-width: 0;
+}
+
+.bimp-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--sheet);
+  border-radius: 14px;
+  padding: 5px;
+  gap: 2px;
+}
+.bimp-root .bimp-tabs button { padding: 10px 2px; gap: 5px; }
+.bimp-tabs button[aria-pressed="true"] {
+  background: var(--paper);
+  box-shadow: 0 2px 7px #19366f1c;
+  color: var(--blue);
+}
+
+.bimp-paper {
+  background: #f8faff;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.bimp-paper textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 188px;
+  line-height: 36px;
+  background: repeating-linear-gradient(transparent 0 35px, #dce5f6 35px 36px) 0 7px;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 0 0;
+  background-attachment: local;
+}
+.bimp-paper textarea:focus-visible { outline-offset: -3px; }
+.bimp-sheet { padding: 7px 15px 0; }
+
+.bimp-art { display: block; width: 100%; height: 142px; margin-top: 4px; }
+.bimp-card > .bimp-art { margin-top: 22px; height: auto; max-height: 220px; }
+
+.bimp-drop {
+  text-align: center;
+  padding: 24px 12px;
+  border: 2px dashed var(--hairline-strong);
+  border-radius: 14px;
+  background: #f8faff;
+}
+.bimp-drop img { max-width: 100%; max-height: 290px; object-fit: contain; border-radius: 8px; }
+.bimp-drop .bimp-flex { justify-content: center; }
+
+.bimp-note {
+  background: var(--sheet);
+  padding: 11px 13px;
+  border-radius: 10px;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+
+.bimp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bimp-warn { background: var(--amber-soft); color: var(--amber); }
+
+.bimp-top { border-bottom: 1px solid var(--hairline); padding-bottom: 12px; }
+.bimp-top p { margin-top: 6px; color: var(--blue); font-size: 13.5px; }
+
+.bimp-list { max-height: 480px; overflow: auto; padding: 4px; }
+
+.bimp-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.bimp-row:last-child { border: 0; }
+
+.bimp-word { font: 700 20px/1.35 var(--font-serif); }
+.bimp-mean { font-size: 14px; margin-top: 3px; color: var(--ink-body); }
+
+.bimp-root .bimp-tool.bimp-sound {
+  background: var(--blue-soft);
+  color: var(--blue);
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  flex: none;
+}
+.bimp-sound .bimp-ico { width: 15px; }
+
+.bimp-suspect {
+  background: var(--amber-soft);
+  box-shadow: inset 3px 0 var(--amber-line);
+  border-radius: 10px;
+  padding: 12px;
+  margin-block: 4px;
+}
+.bimp-suggest { margin-top: 8px; color: var(--amber); font-size: 13px; }
+.bimp-suggest button {
+  padding: 4px 9px;
+  min-height: 30px;
+  border: 1px solid #eed59c;
+  font-weight: 500;
+}
+
+.bimp-actions { display: flex; gap: 2px; }
+.bimp-save { border-top: 1px solid var(--hairline); padding-top: 15px; margin-top: 6px; }
+.bimp-target { display: grid; gap: 5px; font-size: 13.5px; font-weight: 600; flex: 1 1 180px; }
+.bimp-target select { font-weight: 500; text-overflow: ellipsis; }
+.bimp-commit { align-items: end; }
+.bimp-empty { text-align: center; padding: 44px 12px; color: var(--ink-muted); }
+
+/* Accessible modal mask matching design system */
+.bimp-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 36, 68, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.bimp-modal-card {
+  width: min(450px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(23, 37, 84, 0.16);
+}
+.bimp-modal-form { display: grid; gap: 12px; margin-top: 14px; }
+.bimp-modal-form label { display: grid; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.bimp-modal-form input { font-weight: 400; font-size: 15px; width: 100%; }
+.bimp-error { color: var(--red); font-size: 13px; margin: 0; }
+
+@container (max-width: 800px) {
+  .bimp-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .bimp-card { padding: 16px; }
+  .bimp-paper .bimp-art { height: 105px; }
+  .bimp-list { max-height: 55dvh; }
+}
+
+@container (max-width: 480px) {
+  .bimp-title h2 { font-size: 22px; }
+  .bimp-card { padding: 13px; border-radius: 15px; }
+  .bimp-root .bimp-tabs button { font-size: 13px; gap: 3px; }
+  .bimp-tabs .bimp-ico { width: 16px; }
+  .bimp-sheet { padding-inline: 10px; }
+  .bimp-row { gap: 7px; }
+  .bimp-actions { flex-direction: column; }
+  .bimp-word { font-size: 18.5px; }
+  .bimp-root :is(input, select, textarea) { font-size: 16px; }
+  .bimp-commit > * { flex: 1 1 100%; }
+}
+
+@media (max-width: 768px) {
+  .bimp-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .bimp-commit > * { flex: 1 1 100%; }
+}
